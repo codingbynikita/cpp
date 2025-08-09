@@ -1,0 +1,18 @@
+#include <iostream>
+#include <climits>
+using namespace std;
+
+int main() {
+    int arr[] = {10, 20, 4, 45, 99};
+    int n = 5;
+    int first = INT_MIN, second = INT_MIN;
+    for (int x : arr) {
+        if (x > first) {
+            second = first;
+            first = x;
+        } else if (x > second && x != first) {
+            second = x;
+        }
+    }
+    cout << "Second largest: " << second;
+}
